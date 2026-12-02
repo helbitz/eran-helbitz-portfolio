@@ -1,0 +1,25 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Eran Helbitz's developer portfolio — Vite + TypeScript, AI-assisted build, zero UI frameworks.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "qa": "node qa.mjs",
+    "geometry": "node geometry.mjs",
+    "content-check": "node content-check.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "puppeteer-core": "^25.16.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

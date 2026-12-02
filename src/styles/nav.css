@@ -1,0 +1,296 @@
+/* =====================================================================
+ * NAV — floating bar that blends into the hero, then elevates on scroll.
+ * ===================================================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: var(--nav-h);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    height var(--dur-med) var(--ease-out),
+    background-color var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.nav.is-scrolled .nav__inner {
+  height: var(--nav-h-scrolled);
+  background: rgba(6, 8, 16, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-color: var(--line);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* Brand */
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+}
+
+.nav__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  color: var(--accent);
+  background: linear-gradient(160deg, rgba(125, 224, 255, 0.1), transparent 60%);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-med);
+}
+
+.nav__mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav__brand:hover .nav__mark {
+  border-color: rgba(125, 224, 255, 0.55);
+  box-shadow: var(--accent-glow);
+}
+
+.nav__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-hi);
+  letter-spacing: 0.01em;
+}
+
+.nav__name small {
+  display: block;
+  font: 400 0.62rem/1.2 var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  margin-top: 3px;
+}
+
+/* Links + sliding indicator */
+.nav__links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line-faint);
+  border-radius: 999px;
+  background: rgba(148, 163, 192, 0.045);
+  backdrop-filter: blur(8px);
+}
+
+.nav__indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: rgba(125, 224, 255, 0.1);
+  border: 1px solid rgba(125, 224, 255, 0.28);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+  opacity: 0;
+  transition:
+    translate var(--dur-med) var(--ease-spring),
+    width var(--dur-med) var(--ease-spring),
+    opacity var(--dur-fast);
+  pointer-events: none;
+}
+
+.nav__indicator.is-ready {
+  opacity: 1;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  transition: color var(--dur-fast) ease;
+}
+
+.nav__link:hover {
+  color: var(--text-hi);
+}
+
+.nav__link.is-active {
+  color: var(--text-hi);
+}
+
+.nav__cta {
+  flex-shrink: 0;
+}
+
+/* Burger */
+.nav__burger {
+  display: none;
+  position: relative;
+  z-index: 102;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(148, 163, 192, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.nav__burger span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--text-hi);
+  transition:
+    translate var(--dur-med) var(--ease-spring),
+    rotate var(--dur-med) var(--ease-spring),
+    opacity var(--dur-fast);
+}
+
+.nav__burger span:nth-child(1) {
+  top: 17px;
+}
+
+.nav__burger span:nth-child(2) {
+  top: 25px;
+}
+
+.nav.is-open .nav__burger span:nth-child(1) {
+  translate: 0 4px;
+  rotate: 45deg;
+}
+
+.nav.is-open .nav__burger span:nth-child(2) {
+  translate: 0 -4px;
+  rotate: -45deg;
+}
+
+/* Mobile overlay menu */
+.nav__panel {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: calc(var(--nav-h) + 32px) var(--gutter) 40px;
+  background:
+    radial-gradient(70% 45% at 80% 8%, rgba(56, 189, 248, 0.1), transparent 65%),
+    rgba(6, 8, 16, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.55s var(--ease-out);
+  visibility: hidden;
+}
+
+.nav.is-open .nav__panel {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+}
+
+.nav__panel-link {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  font-weight: 600;
+  color: var(--text-hi);
+  border-bottom: 1px solid var(--line-faint);
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 0.5s var(--ease-out),
+    translate 0.5s var(--ease-out),
+    color var(--dur-fast);
+}
+
+.nav.is-open .nav__panel-link {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(120ms + var(--i) * 60ms);
+}
+
+.nav__panel-link .idx {
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.nav__panel-link.is-active {
+  color: var(--accent);
+}
+
+.nav__panel-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out) 0.45s;
+}
+
+.nav.is-open .nav__panel-foot {
+  opacity: 1;
+}
+
+.nav__panel-social {
+  display: flex;
+  gap: 14px;
+}
+
+/* Hide desktop nav pieces on small screens */
+@media (max-width: 880px) {
+  .nav__links,
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__burger {
+    display: block;
+  }
+}
+
+@media (max-width: 470px) {
+  .nav__name small {
+    display: none;
+  }
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}

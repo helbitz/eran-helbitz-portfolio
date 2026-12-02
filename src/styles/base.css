@@ -1,0 +1,243 @@
+/* =====================================================================
+ * BASE — reset, typography, global textures, accessibility helpers.
+ * ===================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Fixed dot-grid texture, faded toward the edges. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 192, 0.055) 1px, transparent 1.4px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, black 30%, transparent 78%);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text-hi);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(125, 224, 255, 0.24);
+  color: var(--text-hi);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
+}
+
+/* ── Layout helpers ─────────────────────────────────────── */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.dim {
+  color: var(--text-lo);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.section + .section {
+  border-top: 1px solid var(--line-faint);
+}
+
+/* ── Skip link ──────────────────────────────────────────── */
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  translate: -50% -160%;
+  z-index: 400;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 500 0.85rem var(--font-body);
+  padding: 10px 18px;
+  border-radius: 999px;
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  translate: -50% 0;
+}
+
+/* ── noscript ───────────────────────────────────────────── */
+
+.noscript-note {
+  max-width: 560px;
+  margin: 30vh auto 0;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.noscript-note a {
+  color: var(--accent);
+}
+
+/* ── Scrollbar (WebKit) ─────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d2438;
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3450;
+}
+
+/* ── Reveal-on-scroll system ────────────────────────────── */
+
+[data-reveal] {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0s),
+    translate var(--dur-slow) var(--ease-out) var(--reveal-delay, 0s),
+    filter var(--dur-slow) var(--ease-out) var(--reveal-delay, 0s);
+  filter: blur(6px);
+  will-change: opacity, translate;
+}
+
+[data-reveal='fade'] {
+  translate: 0 0;
+}
+
+[data-reveal='left'] {
+  translate: -26px 0;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  will-change: auto;
+}
+
+html:not(.js) [data-reveal] {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+/* ── Reduced motion ─────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}

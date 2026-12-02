@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Eran Helbitz — Software Developer & AI Enthusiast</title>
+    <meta name="description" content="Eran Helbitz — software developer with professional full-stack experience in Angular and .NET, plus AI-assisted development, local LLM deployment and agentic workflows." />
+    <meta name="theme-color" content="#060810" />
+    <meta property="og:title" content="Eran Helbitz — Software Developer & AI Enthusiast" />
+    <meta property="og:description" content="Building software that is powerful, intuitive, and impossible to ignore." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      /* Set color-scheme + JS flag before first paint (avoids flash). */
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Custom cursor (decorative; only activates on fine pointers) -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span>
+      <span class="cursor__dot"></span>
+      <span class="cursor__label"></span>
+    </div>
+
+    <!-- Boot-style page loader (decorative, auto-dismisses) -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <pre class="loader__mark mono" data-icon="logo"></pre>
+        <div class="loader__bar"><span class="loader__fill"></span></div>
+        <p class="loader__status mono" aria-hidden="true">booting</p>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">
+        This portfolio is a JavaScript application. Please enable JavaScript, or reach me directly at
+        <a href="mailto:eran.helbitz@gmail.com">eran.helbitz@gmail.com</a>.
+      </div>
+    </noscript>
+
+    <header class="nav" id="site-header">
+      <!-- rendered by /src/components/nav.ts -->
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home" aria-label="Introduction">
+        <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__inner container" id="hero-content">
+          <!-- rendered by /src/components/hero.ts -->
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head" data-head="about"></div>
+          <div class="about__body" id="about-body"></div>
+          <div class="about__stats" id="about-stats"></div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="section projects" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-head" data-head="projects"></div>
+          <div class="projects__list" id="projects-list"></div>
+        </div>
+        <div class="container projects__more-wrap">
+          <h3 class="projects__more-title mono" data-reveal>
+            <span class="dim">Other things I've built —</span> smaller, still shipped
+          </h3>
+          <ul class="projects__more" id="projects-small"></ul>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section experience" id="experience" aria-labelledby="experience-title">
+        <div class="container">
+          <div class="section-head" data-head="experience"></div>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+      </section>
+
+      <!-- ============ APPROACH ============ -->
+      <section class="section approach" id="approach" aria-labelledby="approach-title">
+        <div class="container">
+          <div class="section-head" data-head="approach"></div>
+          <ol class="approach__list" id="approach-list"></ol>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="section skills" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-head" data-head="skills"></div>
+          <div class="skills__layout">
+            <div class="skills__grid" id="skills-grid"></div>
+            <!-- Live region: chips update this panel on hover/focus.
+                 Plain div — an <aside> here would mislabel as a landmark. -->
+            <div class="skills__detail" id="skills-detail" aria-live="polite">
+              <p class="skills__detail-hint mono">// hover a technology</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SHOWCASE / TERMINAL ============ -->
+      <section class="section showcase" id="showcase" aria-labelledby="showcase-title">
+        <div class="container">
+          <div class="section-head" data-head="showcase"></div>
+          <div class="showcase__layout">
+            <div class="terminal" id="terminal" data-reveal>
+              <div class="terminal__bar" aria-hidden="true">
+                <span class="terminal__dots"><i></i><i></i><i></i></span>
+                <span class="terminal__title mono">eran@workstation — zsh</span>
+              </div>
+              <pre class="terminal__body mono" id="terminal-body"></pre>
+            </div>
+            <div class="showcase__side" id="showcase-side"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-head" data-head="contact"></div>
+          <div class="contact__layout">
+            <form class="contact__form" id="contact-form" novalidate>
+              <div class="field">
+                <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required placeholder=" " />
+                <label class="field__label" for="f-name">Your name</label>
+                <p class="field__error" id="f-name-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" required placeholder=" " />
+                <label class="field__label" for="f-email">Email address</label>
+                <p class="field__error" id="f-email-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <input class="field__input" id="f-subject" name="subject" type="text" required placeholder=" " />
+                <label class="field__label" for="f-subject">Subject</label>
+                <p class="field__error" id="f-subject-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <textarea class="field__input field__input--area" id="f-message" name="message" rows="5" required placeholder=" "></textarea>
+                <label class="field__label" for="f-message">Tell me about the project</label>
+                <p class="field__error" id="f-message-error" role="alert"></p>
+              </div>
+              <div class="contact__submit-row">
+                <button class="btn btn--primary" type="submit" data-magnetic>
+                  <span class="btn__label">Send message</span>
+                  <span class="btn__icon" data-icon="arrow-up-right" aria-hidden="true"></span>
+                </button>
+                <p class="contact__form-note" id="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+            <div class="contact__links" id="contact-links"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="site-footer">
+      <!-- rendered by /src/components/footer.ts -->
+    </footer>
+
+    <!-- Project detail dialog (native <dialog>: focus trap + Esc for free) -->
+    <dialog class="modal" id="project-modal" aria-labelledby="project-modal-title"></dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
