@@ -2,17 +2,17 @@
 # Never echoes or stores the token. Delete the PAT file and revoke the token afterwards.
 param(
   [string]$RepoName = 'eran-helbitz-portfolio',
-  [ValidateSet('public', 'private')][string]$Visibility = 'public'
+  [ValidateSet('public', 'private')][string]$Visibility = 'public',
+  [string]$TokenPath = (Join-Path $env:USERPROFILE '.config\github-pat.txt')
 )
 
 $ErrorActionPreference = 'Stop'
-$tokenPath = Join-Path $env:USERPROFILE '.config\github-pat.txt'
 
-if (-not (Test-Path $tokenPath)) {
-  throw "Missing PAT at $tokenPath. Create a classic PAT with repo + workflow scopes."
+if (-not (Test-Path $TokenPath)) {
+  throw "Missing PAT at $TokenPath. Create a classic PAT with repo + workflow scopes."
 }
 
-$token = (Get-Content -Raw $tokenPath).Trim()
+$token = (Get-Content -Raw $TokenPath).Trim()
 if ($token.Length -lt 20) { throw 'PAT file is empty or too short.' }
 
 $headers = @{
@@ -31,13 +31,31 @@ $exists = $true
 try { Invoke-RestMethod "https://api.github.com/repos/$login/$RepoName" -Headers $headers | Out-Null } catch { $exists = $false }
 
 if (-not $exists) {
-  $body = @{
+  $json = @{
     name        = $RepoName
     private     = ($Visibility -eq 'private')
-    description = 'Eran Helbitz — developer portfolio'
+    description = 'Eran Helbitz developer portfolio'
     auto_init   = $false
-  } | ConvertTo-Json
-  Invoke-RestMethod "https://api.github.com/user/repos" -Method Post -Headers $headers -Body $body -ContentType 'application/json' | Out-Null
+  } | ConvertTo-Json -Compress
+
+  # curl + a UTF-8 (no BOM) temp file avoids PowerShell 5.1 JSON encoding quirks.
+  $tmp = Join-Path ([IO.Path]::GetTempPath()) ('gh-repo-' + [guid]::NewGuid().ToString() + '.json')
+  try {
+    [IO.File]::WriteAllText($tmp, $json, (New-Object System.Text.UTF8Encoding($false)))
+    $resp = curl.exe -sS -w "`n%{http_code}" `
+      -H "Authorization: Bearer $token" `
+      -H "Accept: application/vnd.github+json" `
+      -H "X-GitHub-Api-Version: 2022-11-28" `
+      -H "User-Agent: portfolio-publish" `
+      -H "Content-Type: application/json" `
+      --data-binary "@$tmp" "https://api.github.com/user/repos"
+  } finally {
+    Remove-Item $tmp -ErrorAction SilentlyContinue
+  }
+
+  $lines = @($resp -split "`n")
+  $status = $lines[-1].Trim()
+  if ($status -notin @('200', '201')) { throw "Repo create failed ($status): $($lines[0])" }
   Write-Host "Created $Visibility repo: https://github.com/$login/$RepoName"
 } else {
   Write-Host "Repo already exists: https://github.com/$login/$RepoName"
