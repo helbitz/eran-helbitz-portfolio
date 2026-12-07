@@ -7,9 +7,9 @@
   # Absolute origin for canonical/OG tags. Netlify sets URL too, but this
   # makes the custom domain deterministic across builds.
   SITE_URL = "https://eranhelbitz.com"
-  # Contact form endpoint is read from VITE_CONTACT_ENDPOINT at build time.
-  # Set it in Netlify → Site configuration → Environment variables.
-  # Example: https://formspree.io/f/xxxxxxx
+  # Contact form: native Netlify Forms (form name "contact") stores submissions.
+  # Add an email notification at Netlify → Forms → contact → Notifications.
+  # Optional override: set VITE_CONTACT_ENDPOINT to an external JSON endpoint.
 
 [[headers]]
   for = "/*"

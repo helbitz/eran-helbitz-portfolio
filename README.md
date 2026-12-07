@@ -90,11 +90,19 @@ non-empty and hides again if it is emptied.
 
 ### Contact form
 
-Client-side validation with accessible success/error states. Set
-`VITE_CONTACT_ENDPOINT` at build time (Formspree, Basin, a worker route —
-anything accepting POST JSON). In a production build with no endpoint the form
-refuses to fake success and points to the CV email; in local dev it stays a
-demo (`eran.helbitz@gmail.com`).
+Client-side validation with accessible success/error states. The form ships
+Netlify Forms markup (`name="contact"`, `data-netlify="true"`, hidden
+`form-name`, honeypot) and submits via a URL-encoded POST to `/`. Submissions
+land in **Netlify → Forms → contact**.
+
+To have Netlify email each submission to `eran.helbitz@gmail.com`, open
+**Netlify → Forms → contact → Notifications** and add that address as an email
+notification (once per site). Netlify's free tier covers 100 submissions/month.
+
+Optional override: set `VITE_CONTACT_ENDPOINT` at build time (Formspree, Basin,
+a worker route — anything accepting POST JSON) and the form uses that JSON
+endpoint instead. In local dev with no endpoint the form stays a demo and does
+not post anywhere.
 
 ### Visual language
 

@@ -137,7 +137,20 @@
         <div class="container">
           <div class="section-head" data-head="contact"></div>
           <div class="contact__layout">
-            <form class="contact__form" id="contact-form" novalidate>
+            <form
+              class="contact__form"
+              id="contact-form"
+              name="contact"
+              method="POST"
+              action="/"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden aria-hidden="true">
+                <label>Leave this field empty: <input name="bot-field" autocomplete="off" tabindex="-1" /></label>
+              </p>
               <div class="field">
                 <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required placeholder=" " />
                 <label class="field__label" for="f-name">Your name</label>

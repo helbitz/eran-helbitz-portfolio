@@ -13,6 +13,28 @@ import { qs } from '../lib/utils';
 
 const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT ?? '').trim();
 const IS_DEMO = import.meta.env.DEV && CONTACT_ENDPOINT.length === 0;
+const NETLIFY_FORM_NAME = 'contact';
+
+/** Netlify Forms fallback: POST URL-encoded fields to the root. */
+async function postToNetlifyForms(form: HTMLFormElement): Promise<boolean> {
+  const body = new URLSearchParams();
+  body.append('form-name', NETLIFY_FORM_NAME);
+
+  new FormData(form).forEach((value, key) => {
+    body.append(key, typeof value === 'string' ? value : '');
+  });
+
+  try {
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
 
 interface Rule {
   id: string;
@@ -122,7 +144,7 @@ export function initContactForm(): void {
     } else if (IS_DEMO) {
       await new Promise((r) => setTimeout(r, 850)); // local demo latency
     } else {
-      ok = false;
+      ok = await postToNetlifyForms(form);
     }
 
     button.disabled = false;
@@ -131,9 +153,7 @@ export function initContactForm(): void {
     if (ok) {
       showSuccess();
     } else if (status) {
-      status.textContent = CONTACT_ENDPOINT
-        ? 'send failed — email me directly instead'
-        : 'form backend not connected yet — email me directly instead';
+      status.textContent = 'send failed — email me directly instead';
       status.className = 'contact__form-note is-err';
     }
   });
@@ -148,7 +168,7 @@ export function initContactForm(): void {
     const success = document.createElement('div');
     success.className = 'contact__success';
     success.innerHTML = `
-      <h3>Message queued.</h3>
+      <h3>Message sent.</h3>
       <p>Thanks for reaching out — I'll get back to you as soon as I can. If it's urgent, email lands in the same inbox:
       <a class="accent" href="mailto:${profile.email}">${profile.email}</a>.</p>
       <button class="btn btn--ghost btn--sm" type="button" data-reset>Send another</button>
