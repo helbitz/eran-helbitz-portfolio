@@ -171,9 +171,16 @@ const settle = (page, ms = 1600) => page.evaluate(
   await page.type('#f-message', 'This is an end-to-end validation message.');
   await page.evaluate(() => document.getElementById('contact-form').requestSubmit());
   await settle(page, 1400);
-  const sent = await page.evaluate(() => document.querySelector('.contact__form')?.classList.contains('is-sent'));
-  log('form success state:', sent);
-  if (!sent) problems.push('form success state missing');
+  const formState = await page.evaluate(() => ({
+    sent: document.querySelector('.contact__form')?.classList.contains('is-sent') ?? false,
+    status: document.querySelector('#form-status')?.textContent ?? '',
+  }));
+  // A production build with no VITE_CONTACT_ENDPOINT correctly refuses to fake
+  // success and explains the mail fallback; that counts as a handled form.
+  const honestFallback = formState.status.includes('form backend not connected yet');
+  const sent = formState.sent || honestFallback;
+  log('form handled:', sent, sent && !formState.sent ? '(honest fallback)' : '');
+  if (!sent) problems.push('form neither sent nor explained');
   await page.screenshot({ path: `${OUT}/13-form-success.png` });
 
   // Keyboard tab order sample
