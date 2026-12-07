@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # Absolute origin for canonical/OG tags. Netlify sets URL too, but this
+  # makes the custom domain deterministic across builds.
+  SITE_URL = "https://eranhelbitz.com"
   # Contact form endpoint is read from VITE_CONTACT_ENDPOINT at build time.
   # Set it in Netlify → Site configuration → Environment variables.
   # Example: https://formspree.io/f/xxxxxxx

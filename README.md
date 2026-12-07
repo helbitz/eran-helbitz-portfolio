@@ -38,15 +38,14 @@ The repo ships `netlify.toml` and a GitHub Actions build check.
    sets build `npm run build`, publish `dist`, Node 20.
 3. Netlify → **Site configuration → Environment variables** → add
    `VITE_CONTACT_ENDPOINT` (Formspree endpoint). Redeploy.
-4. Netlify → **Domain management** → add `yourdomain.com` + `www`, then copy
+4. Netlify → **Domain management** → add `eranhelbitz.com` + `www`, then copy
    the shown A/CNAME records into your registrar. HTTPS is automatic.
 5. Push to `main` → Netlify rebuilds.
 
-Netlify exposes its site URL as the `URL` environment variable during builds;
-`vite.config.ts` uses it (or `SITE_URL` if you deploy elsewhere) to inject
-`canonical`, `og:url`, `og:image` and `twitter:image` pointing at
-`/og.png`. Local builds emit no absolute URLs, so no placeholder domain ever
-ships.
+`netlify.toml` sets `SITE_URL=https://eranhelbitz.com`; `vite.config.ts` uses it
+(or Netlify's `URL` variable) to inject `canonical`, `og:url`, `og:image` and
+`twitter:image` pointing at `/og.png`. Local builds emit no absolute URLs, so no
+placeholder domain ever ships.
 
 For other hosts: build `npm run build` and publish `dist/`; set `SITE_URL` to
 the final origin during build. GitHub Pages project sub-paths need `base` and
@@ -62,7 +61,7 @@ All personal content lives in `src/data/`; components never hardcode it.
 | ------------------------ | ------------------------------------------------------------- |
 | `src/data/profile.ts`    | Name, title, email, phone, location, languages, availability, social URLs + hero copy |
 | `src/data/about.ts`      | About statement, biography, philosophy, focus areas, and the stat row (17 technologies · 3 programmes · 2 native languages · 2 roles) |
-| `src/data/projects.ts`   | Three CV-grounded case studies (Manage Your Trip, Plant ERP Operations, IBM Mainframe Track) |
+| `src/data/projects.ts`   | Three CV-grounded case studies (Manage Your Trip, Plant ERP Operations, IBM Mainframe Track) + three live builds (Atlas, Nexus, AI Hub) |
 | `src/data/experience.ts` | Elbit Systems, BlueTech bootcamp, Manage Your Trip, SpeedTech, Iron Dome, Ben Zvi High School |
 | `src/data/skills.ts`     | Every technology named in the CV, one honest line each — no proficiency levels |
 | `src/data/content.ts`    | Process stages, nav items, terminal session                          |
@@ -83,8 +82,11 @@ imageAlt: 'Your app dashboard showing live metrics',
 `image` replaces the mock automatically. The modal reads **Context / What I did /
 Highlights / Stack** — no invented problem statements or metrics.
 
-`smallerProjects` is empty (no side projects on the CV), so the "other work"
-strip hides itself. Add entries there when real side projects exist.
+`smallerProjects` holds the three **live builds** deployed on their own
+subdomains — Atlas Logistics, Nexus Platform and AI Hub. Each card links straight
+to the deployed app (and the data also carries the GitHub repo URL). Add entries
+there for any further live deployments; the strip appears automatically once
+non-empty and hides again if it is emptied.
 
 ### Contact form
 

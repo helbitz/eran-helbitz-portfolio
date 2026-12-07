@@ -89,7 +89,85 @@ export const projects: Project[] = [
   },
 ];
 
-/* No additional projects are documented in the CV, so the compact strip
- * is empty. Fill this array when real side projects exist — the section
- * hides itself automatically while it is empty. */
-export const smallerProjects: Project[] = [];
+/* Independent builds deployed on their own subdomains. These are real,
+ * live projects: each card links straight to the deployed app. */
+export const smallerProjects: Project[] = [
+  {
+    id: 'atlas-logistics',
+    index: '04',
+    title: 'Atlas Logistics',
+    category: 'Live build · Fleet operations',
+    tagline: 'A fleet and logistics platform — vehicles, drivers, deliveries, routes and operational analytics.',
+    description:
+      'A cloud-native logistics and fleet management platform covering vehicles, drivers, deliveries, warehouses, dispatchers, routes, maintenance and operational analytics.',
+    problem:
+      'Logistics operations span vehicles, drivers, deliveries, warehouses, dispatchers, routes, maintenance and inventory movement.',
+    approach:
+      'A .NET clean-architecture backend with an Angular front end, PostgreSQL persistence, JWT auth and SignalR real-time tracking.',
+    features: [
+      'Vehicle, driver and delivery management',
+      'Routes, warehouses and maintenance',
+      'Operational analytics',
+      'Real-time tracking via SignalR',
+    ],
+    tech: ['Angular', '.NET', 'PostgreSQL', 'SignalR'],
+    links: {
+      demo: 'https://atlas.eranhelbitz.com/',
+      github: 'https://github.com/helbitz/atlas-logistics',
+    },
+    layout: 'right',
+    mock: 'dashboard',
+  },
+  {
+    id: 'nexus-platform',
+    index: '05',
+    title: 'Nexus Platform',
+    category: 'Live build · E-commerce SaaS',
+    tagline: 'A multi-tenant e-commerce platform — catalog, orders and event-driven services.',
+    description:
+      'A multi-tenant SaaS e-commerce platform documented around clean architecture, event-driven services and an Angular front end.',
+    problem:
+      'Multi-tenant e-commerce needs clear service boundaries and event-driven communication across catalog and order flows.',
+    approach:
+      'Clean Architecture with .NET and Angular, PostgreSQL persistence, RabbitMQ messaging and Elasticsearch search.',
+    features: [
+      'Multi-tenant SaaS boundaries',
+      'Clean Architecture documentation',
+      'Event-driven messaging',
+      'Angular front end',
+    ],
+    tech: ['Angular', '.NET', 'PostgreSQL', 'RabbitMQ'],
+    links: {
+      demo: 'https://nexus.eranhelbitz.com/',
+      github: 'https://github.com/helbitz/nexus-platform',
+    },
+    layout: 'right',
+    mock: 'commerce',
+  },
+  {
+    id: 'ai-hub',
+    index: '06',
+    title: 'AI Hub',
+    category: 'Live build · AI discovery',
+    tagline: 'An operating directory for AI users — discover, compare and run free models.',
+    description:
+      'A static Angular demo of an AI model discovery directory: free API offers, model comparisons, local hardware calculators, pricing and free-tier change tracking.',
+    problem:
+      'Free AI options are scattered across providers, pricing pages and changelogs; this directory brings discovery, comparison and local-run checks into one place.',
+    approach:
+      'A static Angular site with mock data driving the discovery, model comparison and local-AI views.',
+    features: [
+      'Free AI model discovery',
+      'Pricing and free-tier comparison',
+      'Local hardware guidance',
+      'Static mock-data demo',
+    ],
+    tech: ['Angular', 'Static data', 'AI directory'],
+    links: {
+      demo: 'https://freetokenz.eranhelbitz.com/',
+      github: 'https://github.com/helbitz/freetokenz',
+    },
+    layout: 'right',
+    mock: 'generic',
+  },
+];

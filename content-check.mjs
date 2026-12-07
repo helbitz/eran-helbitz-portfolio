@@ -5,6 +5,11 @@ import puppeteer from 'puppeteer-core';
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const URL = process.env.QA_URL ?? 'http://localhost:4173/';
+const liveLinks = [
+  'https://atlas.eranhelbitz.com/',
+  'https://nexus.eranhelbitz.com/',
+  'https://freetokenz.eranhelbitz.com/',
+];
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
 const page = await browser.newPage();
@@ -50,7 +55,7 @@ const result = await page.evaluate(() => {
   const banned = [
     'alex carter', 'alexcarter', 'contoso', 'northwind', 'fabrikam',
     'meridian', 'forge commerce', 'pulse grid', 'your-username',
-    'postgresql', 'firebase', 'docker', 'ci/cd', 'vs code',
+    'firebase', 'docker', 'ci/cd', 'vs code',
     'decade of shipping', 'repositories maintained', 'lines of code',
     'years writing production software', 'projects designed and shipped',
   ];
@@ -73,6 +78,8 @@ const result = await page.evaluate(() => {
       projects: document.querySelectorAll('.project').length,
       skills: document.querySelectorAll('.skill-chip').length,
       smallStripHidden: document.querySelector('.projects__more-wrap')?.hasAttribute('hidden'),
+      miniCards: document.querySelectorAll('.mini-card').length,
+      miniLinks: [...document.querySelectorAll('.mini-card')].map((a) => a.href),
       heroSocials: document.querySelectorAll('.hero__socials a').length,
       contactLinks: document.querySelectorAll('.contact__link').length,
       statsText: [...document.querySelectorAll('.stat')].map((s) =>
@@ -94,7 +101,10 @@ if (result.counts.timeline !== 6) problems.push(`timeline entries: expected 6, g
 if (result.counts.projects !== 3) problems.push(`projects: expected 3, got ${result.counts.projects}`);
 if (result.counts.heroSocials !== 4) problems.push(`hero socials: expected 4, got ${result.counts.heroSocials}`);
 if (result.counts.contactLinks !== 4) problems.push(`contact links: expected 4, got ${result.counts.contactLinks}`);
-if (!result.counts.smallStripHidden) problems.push('small-projects strip should be hidden (CV has none)');
+if (result.counts.smallStripHidden) problems.push('live builds strip should be visible');
+if (result.counts.miniCards !== 3) problems.push(`live build cards: expected 3, got ${result.counts.miniCards}`);
+const missingLive = liveLinks.filter((h) => !result.counts.miniLinks.includes(h));
+if (missingLive.length) problems.push(`missing live subdomain links: ${missingLive.join(', ')}`);
 if (result.counts.skills < 25) problems.push(`skill chips: expected >=25, got ${result.counts.skills}`);
 const expectedStats = ['17', '3', '2', '2'];
 if (JSON.stringify(result.counts.statsCounted) !== JSON.stringify(expectedStats)) {

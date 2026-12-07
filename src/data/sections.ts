@@ -27,7 +27,7 @@ export const sectionHeads = {
     num: '02',
     name: 'Projects',
     title: 'Work & training, <em>from the CV</em>.',
-    lede: 'Three case studies grounded in real roles: a travel-platform front end, ERP-driven production operations, and IBM Mainframe training.',
+    lede: 'Three CV-grounded case studies — plus three independent builds running live on their own subdomains.',
   },
   experience: {
     id: 'experience',
