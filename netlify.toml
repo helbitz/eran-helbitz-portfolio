@@ -8,7 +8,8 @@
   # makes the custom domain deterministic across builds.
   SITE_URL = "https://eranhelbitz.com"
   # Contact form: native Netlify Forms (form name "contact") stores submissions.
-  # Add an email notification at Netlify → Forms → contact → Notifications.
+  # Enable Forms → Form detection in the Netlify UI, then redeploy; add an
+  # email notification at Forms → Submission notifications.
   # Optional override: set VITE_CONTACT_ENDPOINT to an external JSON endpoint.
 
 [[headers]]

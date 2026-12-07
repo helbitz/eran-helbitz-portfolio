@@ -92,11 +92,14 @@ non-empty and hides again if it is emptied.
 
 Client-side validation with accessible success/error states. The form ships
 Netlify Forms markup (`name="contact"`, `data-netlify="true"`, hidden
-`form-name`, honeypot) and submits via a URL-encoded POST to `/`. Submissions
-land in **Netlify → Forms → contact**.
+`form-name`, honeypot) and submits via a URL-encoded POST to `/`.
+
+Before the first submission works, enable **automatic form detection** once:
+**Netlify → Forms → Enable form detection**, then redeploy (or **Trigger
+deploy**). Submissions then land in **Netlify → Forms → contact**.
 
 To have Netlify email each submission to `eran.helbitz@gmail.com`, open
-**Netlify → Forms → contact → Notifications** and add that address as an email
+**Netlify → Forms → Submission notifications** and add that address as an email
 notification (once per site). Netlify's free tier covers 100 submissions/month.
 
 Optional override: set `VITE_CONTACT_ENDPOINT` at build time (Formspree, Basin,
